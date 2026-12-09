@@ -79,7 +79,8 @@ enum class WindowType {
 	AdjustableResolution,
 	Fullscreen,
 	Zoom,
-	Stretch
+	Stretch,
+	LegionGo
 };
 
 enum class PlaceboUpscaler {

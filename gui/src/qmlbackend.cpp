@@ -1582,6 +1582,7 @@ void QmlBackend::connectToHost(int index, QString nickname)
         zoom = true;
         break;
     case WindowType::Stretch:
+    case WindowType::LegionGo:
         stretch = true;
         break;
     default:

@@ -2715,6 +2715,7 @@ void QmlMainWindow::updateWindowType(WindowType type)
         setVideoMode(VideoMode::Zoom);
         break;
     case WindowType::Stretch:
+    case WindowType::LegionGo:
         fullscreenTime();
         setVideoMode(VideoMode::Stretch);
         break;
