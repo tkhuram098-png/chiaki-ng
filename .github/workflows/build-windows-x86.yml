@@ -176,6 +176,8 @@ jobs:
           git apply --ignore-whitespace --verbose --directory=third-party/gf-complete/ scripts/windows-vc/gf-complete.patch
 
       - name: Configure chiaki-ng
+        env:
+          VCPKG_BINARY_SOURCES: "clear"
         run: |
           cmake `
           -S . `
@@ -198,6 +200,8 @@ jobs:
           Get-ChildItem "${{ github.workspace }}\vcpkg\buildtrees" -Recurse -Include "*-out.log","*-err.log" -ErrorAction SilentlyContinue | Sort-Object LastWriteTime | Select-Object -Last 4 | ForEach-Object { echo "=============== $($_.FullName)"; Get-Content $_.FullName -Tail 40 }
 
       - name: Build chiaki-ng
+        env:
+          VCPKG_BINARY_SOURCES: "clear"
         run: |
           cmake --build build --config Release --clean-first --target chiaki
 
