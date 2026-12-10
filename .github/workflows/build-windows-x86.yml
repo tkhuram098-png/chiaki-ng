@@ -16,7 +16,7 @@ jobs:
       VULKAN_SDK: C:\VulkanSDK\
       triplet: x64-windows
       CMAKE_POLICY_VERSION_MINIMUM: "3.5"
-      VCPKG_KEEP_ENV_VARS: "CMAKE_POLICY_VERSION_MINIMUM"
+      VCPKG_KEEP_ENV_VARS: "CMAKE_POLICY_VERSION_MINIMUM;PKG_CONFIG"
       vcpkg_baseline: 42bb0d9e8d4cf33485afb9ee2229150f79f61a1f
       dep_folder: deps
       libplacebo_tag: v7.387.0
@@ -125,6 +125,16 @@ jobs:
       - name: Make build directory
         run: |
           mkdir build
+
+      - name: Set up pkg-config
+        run: |
+          # vcpkg's built-in pkg-config download link is dead (404), so supply our own
+          choco install pkgconfiglite -y --no-progress
+          $p = "C:\ProgramData\chocolatey\bin\pkg-config.exe"
+          if (-not (Test-Path $p)) { $p = (Get-Command pkg-config.exe -ErrorAction Stop).Source }
+          echo "Using $p"
+          & $p --version
+          echo "PKG_CONFIG=$p" | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append
 
       - name: Setup vcpkg
         uses: lukka/run-vcpkg@v11
