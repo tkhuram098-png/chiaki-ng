@@ -190,6 +190,13 @@ jobs:
           -DPYTHON_EXECUTABLE="${{ env.pythonLocation }}\python.exe" `
           -DCMAKE_PREFIX_PATH="${{ github.workspace }}\${{ env.dep_folder }};${{ env.VULKAN_SDK }}"
 
+      - name: Show configure error details
+        if: failure()
+        run: |
+          $f = "${{ github.workspace }}\build\vcpkg-manifest-install.log"
+          if (Test-Path $f) { Get-Content $f -Tail 120 } else { echo "no manifest log found" }
+          Get-ChildItem "${{ github.workspace }}\vcpkg\buildtrees" -Recurse -Include "*-out.log","*-err.log" -ErrorAction SilentlyContinue | Sort-Object LastWriteTime | Select-Object -Last 4 | ForEach-Object { echo "=============== $($_.FullName)"; Get-Content $_.FullName -Tail 40 }
+
       - name: Build chiaki-ng
         run: |
           cmake --build build --config Release --clean-first --target chiaki
