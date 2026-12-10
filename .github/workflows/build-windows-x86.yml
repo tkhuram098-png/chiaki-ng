@@ -133,6 +133,15 @@ jobs:
           runVcpkgInstall: true
           vcpkgJsonGlob: "vcpkg.json"
 
+      - name: Show vcpkg error details
+        if: failure()
+        run: |
+          $d = "${{ github.workspace }}\vcpkg\buildtrees"
+          Get-ChildItem -Path $d -Recurse -Include "*-out.log","*CMakeCache.txt.log","*-err.log" -ErrorAction SilentlyContinue | ForEach-Object {
+            echo "=============== $($_.FullName)"
+            Get-Content $_.FullName -Tail 40
+          }
+
       - name: Build libplacebo
         run: |
           git clone --recursive https://github.com/haasn/libplacebo.git
